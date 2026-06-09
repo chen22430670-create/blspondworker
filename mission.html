@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>互動任務 - 白鷺鷥埤塘</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 針對互動任務頁面的專屬進階樣式 */
+        .quiz-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .quiz-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            border-top: 4px solid #2c5e3b;
+        }
+
+        .quiz-tag {
+            display: inline-block;
+            background: #e8f0e8;
+            color: #2c5e3b;
+            font-size: 0.85rem;
+            font-weight: bold;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            margin-bottom: 0.75rem;
+        }
+
+        .quiz-question {
+            font-size: 1.15rem;
+            font-weight: bold;
+            color: #1a202c;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        /* 選項按鈕樣式 */
+        .options-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .option-btn {
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 0.8rem 1rem;
+            text-align: left;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            color: #334155;
+        }
+
+        .option-btn:hover {
+            background: #f1f5f9;
+            border-color: #94a3b8;
+        }
+
+        /* 互動回饋樣式 */
+        .feedback-box {
+            margin-top: 1.2rem;
+            padding: 1rem;
+            border-radius: 6px;
+            display: none; /* 預設隱藏，點擊後觸發顯示 */
+            line-height: 1.6;
+        }
+
+        .feedback-box.correct {
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            color: #166534;
+        }
+
+        .feedback-box.wrong {
+            background: #fef2f2;
+            border: 1px solid #fee2e2;
+            color: #991b1b;
+        }
+
+        .feedback-title {
+            font-weight: bold;
+            font-size: 1.05rem;
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .feedback-explanation {
+            font-size: 0.95rem;
+        }
+
+        /* 答案點擊鎖定狀態 */
+        .option-btn.selected-correct {
+            background: #2c5e3b !important;
+            color: white !important;
+            border-color: #2c5e3b !important;
+        }
+
+        .option-btn.selected-wrong {
+            background: #dd6b20 !important;
+            color: white !important;
+            border-color: #dd6b20 !important;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo"><h1>白鷺鷥埤塘生態網</h1></div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">首頁</a></li>
+                    <li><a href="about.html">關於</a></li>
+                    <li><a href="map.html">埤塘地圖</a></li>
+                    <li><a href="landscape.html">地景與水利</a></li>
+                    <li><a href="ecology.html">生態調查</a></li>
+                    <li><a href="history.html">歷史與文化</a></li>
+                    <li><a href="change.html">變遷與現狀</a></li>
+                    <li><a href="mission.html" class="active">互動任務</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <h2>2-14 號白鷺鷥埤塘：知識大挑戰！</h2>
+        <p>走訪了白鷺鷥埤塘，您對這座現代藍綠孤島的生態智慧、水利架構與歷史變遷了解多少呢？快來挑戰以下三題核心任務，測試看看您的埤塘達人指數吧！</p>
+
+        <div class="quiz-container">
+            
+            <div class="quiz-card" id="q1">
+                <span class="quiz-tag">Q1. 生態觀察題</span>
+                <div class="quiz-question">在 2-14 號生態埤塘旁散步時，如果看到一隻鳥站在水邊，正在瘋狂「用黃色腳趾踩踏、攪動泥沙」，根據本站內容，這最可能是哪一種鳥類？牠在做什麼？</div>
+                <div class="options-group">
+                    <button class="option-btn" onclick="checkAnswer('q1', 'A')">(A) 夜鷺，正在原地踏步吸引母鳥注意</button>
+                    <button class="option-btn" onclick="checkAnswer('q1', 'B')">(B) 大白鷺，因為體型太大所以要踩踏泥沙來穩固重心</button>
+                    <button class="option-btn" onclick="checkAnswer('q1', 'C')">(C) 小白鷺，正在利用黃色腳趾驚嚇並驅趕泥沙裡的魚蝦以利捕食</button>
+                    <button class="option-btn" onclick="checkAnswer('q1', 'D')">(D) 泰國鱧，正在岸邊築巢準備產卵</button>
+                </div>
+                <div class="feedback-box correct" id="q1-correct">
+                    <div class="feedback-title">💡 正確答案：(C)</div>
+                    <div class="feedback-explanation"><strong>解析：</strong>黃色腳趾與「攪食」行為是小白鷺最經典的生態特徵，牠們會用這招驚擾底層生物，好趁機獵食。</div>
+                </div>
+                <div class="feedback-box wrong" id="q1-wrong">
+                    <div class="feedback-title">❌ 答案錯誤，再想想看！</div>
+                    <div class="feedback-explanation">提示：注意到觀察線索中的「黃色腳趾」與「攪動泥沙」了嗎？這是某種鷺科鳥類獨特的覓食策略喔！</div>
+                </div>
+            </div>
+
+            <div class="quiz-card" id="q2">
+                <span class="quiz-tag" style="color: #3a6073; background: #eef2f5;">Q2. 水利演算法題</span>
+                <div class="quiz-question">本站將埤塘的水利控制拆解為運算思維。當颱風或暴雨來襲，導致條件判斷式 <code>IF (Water_Level > Emergency_Level)</code> 成立時，埤塘會自動觸發什麼物理級的防洪機制？</div>
+                <div class="options-group">
+                    <button class="option-btn" onclick="checkAnswer('q2', 'A')">(A) 自動關閉進水口閘門，完全阻斷大圳支線的任何水源輸入</button>
+                    <button class="option-btn" onclick="checkAnswer('q2', 'B')">(B) 透過無閘門的重力溢洪道（溢流牆）自動排除超量洪水，防止潰堤</button>
+                    <button class="option-btn" onclick="checkAnswer('q2', 'C')">(C) 自動開啟出水口閘門，將所有洪水一次宣洩至下游農田</button>
+                    <button class="option-btn" onclick="checkAnswer('q2', 'D')">(D) 系統自動當機並發出警報，等待水利人員到現場手動堆沙包</button>
+                </div>
+                <div class="feedback-box correct" id="q2-correct">
+                    <div class="feedback-title">💡 正確答案：(B)</div>
+                    <div class="feedback-explanation"><strong>解析：</strong>2-14號池的溢洪道採用幾何高程設計，沒有活動閘門。當水位超過安全牆高時就會自動重力溢流，屬於物理級的自動分流防洪。</div>
+                </div>
+                <div class="feedback-box wrong" id="q2-wrong">
+                    <div class="feedback-title">❌ 答案錯誤，再想想看！</div>
+                    <div class="feedback-explanation">提示：2-14號池的「溢洪道（溢流牆）」是採取重力溢流設計，並「未設有活動閘門」，純粹依賴物理幾何高程控制。</div>
+                </div>
+            </div>
+
+            <div class="quiz-card" id="q3" style="border-top-color: #dd6b20;">
+                <span class="quiz-tag" style="color: #dd6b20; background: #fffaf0;">Q3. 現代地景題</span>
+                <div class="quiz-question">從現代衛星空照圖與地圖來看，2-14 號白鷺鷥生態埤塘（白鷺鷥公園）目前處於什麼樣的都市地理現況？</div>
+                <div class="options-group">
+                    <button class="option-btn" onclick="checkAnswer('q3', 'A')">(A) 被一望無際的水稻田與森林包圍的純農業保留區</button>
+                    <button class="option-btn" onclick="checkAnswer('q3', 'B')">(B) 夾在國道 2 號高架系統與永安路之間，是一座水泥夾縫中的「藍綠生態孤島」</button>
+                    <button class="option-btn" onclick="checkAnswer('q3', 'C')">(C) 已經在都市計畫中被完全填平，現在是高鐵青埔特區的一部分</button>
+                    <button class="option-btn" onclick="checkAnswer('q3', 'D')">(D) 水面完全被黑色太陽能光電板覆蓋，地圖上已看不見任何藍色水域</button>
+                </div>
+                <div class="feedback-box correct" id="q3-correct">
+                    <div class="feedback-title">💡 正確答案：(B)</div>
+                    <div class="feedback-explanation"><strong>解析：</strong>現代地圖上可以清晰看見它北側、東側的高架陸橋以及西側的永安路。雖然被交通動脈包圍，它依然是現代都市中難得的野生動物避難跳島。</div>
+                </div>
+                <div class="feedback-box wrong" id="q3-wrong">
+                    <div class="feedback-title">❌ 答案錯誤，再想想看！</div>
+                    <div class="feedback-explanation">提示：回想看看我們的網頁導言與地圖頁面，這座埤塘周圍被哪些現代的高速公路和主要幹道死死包圍呢？</div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 白鷺鷥埤塘生態數位保存計畫. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function checkAnswer(questionId, selectedOption) {
+            // 定義每題的正確答案
+            const answerKey = {
+                q1: 'C',
+                q2: 'B',
+                q3: 'B'
+            };
+
+            const quizCard = document.getElementById(questionId);
+            const options = quizCard.getElementsByClassName('option-btn');
+            const correctFeedback = document.getElementById(questionId + '-correct');
+            const wrongFeedback = document.getElementById(questionId + '-wrong');
+
+            // 隱藏該題先前的所有回饋
+            correctFeedback.style.display = 'none';
+            wrongFeedback.style.display = 'none';
+
+            // 移除所有選項的選中狀態顏色
+            for (let btn of options) {
+                btn.classList.remove('selected-correct', 'selected-wrong');
+            }
+
+            // 尋找被點擊的那個按鈕物件
+            let clickedBtn;
+            for (let btn of options) {
+                if (btn.innerText.includes(`(${selectedOption})`)) {
+                    clickedBtn = btn;
+                    break;
+                }
+            }
+
+            // 判斷對錯並顯示對應樣式
+            if (selectedOption === answerKey[questionId]) {
+                correctFeedback.style.display = 'block';
+                if (clickedBtn) clickedBtn.classList.add('selected-correct');
+            } else {
+                wrongFeedback.style.display = 'block';
+                if (clickedBtn) clickedBtn.classList.add('selected-wrong');
+            }
+        }
+    </script>
+</body>
+</html>
