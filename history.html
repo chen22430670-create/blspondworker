@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>歷史與文化 - 白鷺鷥埤塘</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 針對歷史文化頁面特別設計的時間軸樣式 */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 1rem;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 2.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        /* 時間軸的垂直線 */
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0.5rem;
+            top: 0;
+            bottom: -2.5rem;
+            width: 2px;
+            background-color: #8fbc8f;
+        }
+
+        /* 最後一個項目不需要向下延伸的線 */
+        .timeline-item:last-child::before {
+            bottom: 0;
+        }
+
+        /* 時間軸節點圓圈 */
+        .timeline-badge {
+            position: absolute;
+            left: 0;
+            top: 0.2rem;
+            width: 1.2rem;
+            height: 1.2rem;
+            border-radius: 50%;
+            background-color: #2c5e3b;
+            border: 3px solid #fff;
+            box-shadow: 0 0 0 2px #2c5e3b;
+        }
+
+        .timeline-date {
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: #555;
+            background: #e8f0e8;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            color: #2c5e3b;
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+        }
+
+        /* 文史重點卡片樣式 */
+        .history-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 1.2rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+            margin-top: 0.5rem;
+        }
+
+        .history-point {
+            margin-bottom: 1rem;
+        }
+
+        .history-point:last-child {
+            margin-bottom: 0;
+        }
+
+        .point-tag {
+            font-weight: bold;
+            color: #3e7d51;
+            display: inline-block;
+            margin-right: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo"><h1>白鷺鷥埤塘生態網</h1></div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">首頁</a></li>
+                    <li><a href="about.html">關於</a></li>
+                    <li><a href="map.html">埤塘地圖</a></li>
+                    <li><a href="landscape.html">地景與水利</a></li>
+                    <li><a href="ecology.html">生態調查</a></li>
+                    <li><a href="history.html" class="active">歷史與文化</a></li>
+                    <li><a href="change.html">變遷與現狀</a></li>
+                    <li><a href="mission.html">互動任務</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <h2>埤塘的歷史與人文記憶</h2>
+        <p>桃園台地上的埤塘不僅是水利工程，更是一部微縮的台灣社會發展史。2-14 號埤塘在不同的時代背景下，承載了從生存爭奪、農村集體記憶到當代生態覺醒的多元文化意涵。</p>
+
+        <div class="timeline">
+            
+            <div class="timeline-item">
+                <div class="timeline-badge"></div>
+                <span class="timeline-date">18-19 世紀</span>
+                <h3 class="timeline-title">1. 清領時期：私有生存與宗族械鬥</h3>
+                <div class="history-card">
+                    <div class="history-point">
+                        <span class="point-tag">● 看天吃飯：</span>
+                        <span>桃園台地因紅土層無法留住地下水，先民必須「挖土築堤」收集雨水，形成早期埤塘。</span>
+                    </div>
+                    <div class="history-point">
+                        <span class="point-tag">● 生存競爭：</span>
+                        <span>當時埤塘屬於私人或家族共有，誰有水誰就能活，因此常因搶奪埤塘水源引發激烈的宗族械鬥。</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-badge"></div>
+                <span class="timeline-date">1920-1970 年代</span>
+                <h3 class="timeline-title">2. 日治至民國：官辦聯網與農村記憶</h3>
+                <div class="history-card">
+                    <div class="history-point">
+                        <span class="point-tag">● 編號納管：</span>
+                        <span>1924 年桃園大圳通水，私有埤塘被收歸官方「埤圳組合」統一調度，<strong>「2-14號」</strong>的編號就是這段水利集權史的鐵證。</span>
+                    </div>
+                    <div class="history-point">
+                        <span class="point-tag">● 空間信仰：</span>
+                        <span>發展出獨特的<strong>「水中央土地公」</strong>文化。每年春耕放水時，農民會在進出水閘門前祭拜水神祈求豐收。</span>
+                    </div>
+                    <div class="history-point">
+                        <span class="point-tag">● 常民記憶：</span>
+                        <span>早期婦女在岸邊砌石洗衣；每逢冬至前後，全村會集體跳進乾涸的塘底抓魚（稱作<strong>「涸魚」</strong>），是當時農村最熱鬧的加菜盛事。</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-badge"></div>
+                <span class="timeline-date">2010 年代至今</span>
+                <h3 class="timeline-title">3. 當代現代：鐵絲網拆除與生態覺醒</h3>
+                <div class="history-card">
+                    <div class="history-point">
+                        <span class="point-tag">● 空間翻轉：</span>
+                        <span>過去為了安全，埤塘四周築起高高的鐵絲網，將人與水隔離。近年推動轉型，拆除鐵絲網並修築環湖步道。</span>
+                    </div>
+                    <div class="history-point">
+                        <span class="point-tag">● 文化地景：</span>
+                        <span>融入了白鷺鷥巨型地景藝術，讓 2-14 號池從過去純粹的「灌溉工具」，昇華為凝聚在地認同的都市生態公園。</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 白鷺鷥埤塘生態數位保存計畫. All rights reserved.</p>
+    </footer>
+</body>
+</html>

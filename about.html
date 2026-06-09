@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>首頁 - 白鷺鷥埤塘生態網</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 針對首頁主視覺區塊（Hero Section）設計的專屬樣式 */
+        .hero-section {
+            background: linear-gradient(135deg, #e8f0e8 0%, #c8dac8 100%);
+            padding: 3rem 2rem;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 3rem;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.02);
+        }
+
+        .hero-section h2 {
+            font-size: 2rem;
+            color: #1e3f28;
+            border: none;
+            padding: 0;
+            margin-bottom: 1rem;
+        }
+
+        .hero-p {
+            font-size: 1.25rem;
+            color: #2c5e3b;
+            max-width: 800px;
+            margin: 0 auto 1.5rem auto;
+            line-height: 1.8;
+            font-weight: 500;
+        }
+
+        /* 視角導覽區塊 */
+        .perspective-title {
+            text-align: center;
+            color: #2c5e3b;
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+            position: relative;
+        }
+
+        .perspective-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .perspective-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .perspective-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.05);
+        }
+
+        .card-badge {
+            display: inline-block;
+            align-self: flex-start;
+            background: #2c5e3b;
+            color: #fff;
+            font-size: 0.85rem;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            margin-bottom: 0.75rem;
+        }
+
+        .card-badge.geo { background: #4a7c59; }
+        .card-badge.tech { background: #3a6073; }
+        .card-badge.bio { background: #689f38; }
+
+        .perspective-card h4 {
+            font-size: 1.2rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .perspective-card p {
+            font-size: 0.95rem;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1.2rem;
+        }
+
+        .card-btn {
+            align-self: flex-start;
+            font-size: 0.9rem;
+            color: #2c5e3b;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.2s;
+        }
+
+        .card-btn:hover {
+            color: #1e3f28;
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo"><h1>白鷺鷥埤塘生態網</h1></div>
+            <nav>
+                <ul>
+                    <li><a href="index.html" class="active">首頁</a></li>
+                    <li><a href="about.html">關於</a></li>
+                    <li><a href="map.html">埤塘地圖</a></li>
+                    <li><a href="landscape.html">地景與水利</a></li>
+                    <li><a href="ecology.html">生態調查</a></li>
+                    <li><a href="history.html">歷史與文化</a></li>
+                    <li><a href="change.html">變遷與現狀</a></li>
+                    <li><a href="mission.html">互動任務</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <div class="hero-section">
+            <h2>歡迎來到 2-14號 白鷺鷥生態埤塘</h2>
+            <p class="hero-p">
+                我們專注於紀錄桃園大圳系統中的 2-14 號「白鷺鷥生態埤塘」。透過簡潔的圖文，帶您從都市現況、水利工程的運算思維、以及動植物生態等不同視角，重新認識這座夾在國道與都市幹道之間、充滿生命力的現代藍綠孤島。
+            </p>
+            <a href="about.html" class="btn">探索專案起源 →</a>
+        </div>
+
+        <h3 class="perspective-title">多元研究視角導覽</h3>
+        
+        <div class="perspective-grid">
+            
+            <div class="perspective-card">
+                <div>
+                    <span class="card-badge geo">空間地理</span>
+                    <h4>都市夾縫中的生存地圖</h4>
+                    <p>解構 2-14 號池如何被國道 2 號高架橋與永安路交圍，並在周邊水泥都市浪潮與綠能光電爭地之下，扮演難得的「藍綠廊道生態跳島」。</p>
+                </div>
+                <a href="map.html" class="card-btn">查看空間地圖 ➔</a>
+            </div>
+
+            <div class="perspective-card">
+                <div>
+                    <span class="card-badge tech">運算思維</span>
+                    <h4>水利結構與分水邏輯</h4>
+                    <p>將進水口、出水口與溢洪道這三大關鍵基礎設施的水位精準調控機制，轉譯為計算機虛擬碼（Pseudo-code），透視看天吃飯到官辦納管的演算法智慧。</p>
+                </div>
+                <a href="landscape.html" class="card-btn">解析水利工程 ➔</a>
+            </div>
+
+            <div class="perspective-card">
+                <div>
+                    <span class="card-badge bio">動植物生態</span>
+                    <h4>埤塘生態系能量流動</h4>
+                    <p>從挺水植物台灣萍蓬草、水生昆蟲紅娘華，到高階掠食者小白鷺與夜鷺。完整揭露都市夾縫中，由生產者到頂級掠食者織成的生物鏈網絡。</p>
+                </div>
+                <a href="ecology.html" class="card-btn">瀏覽生態調查 ➔</a>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 白鷺鷥埤塘生態數位保存計畫. All rights reserved.</p>
+    </footer>
+</body>
+</html>

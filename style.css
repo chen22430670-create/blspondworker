@@ -1,0 +1,341 @@
+/* ==========================================
+   1. 基本重設與通用字型 (Reset & Base)
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+}
+
+body {
+    background-color: #f4f7f4;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   2. 頁首與響應式導覽列 (Header & Navigation)
+   ========================================== */
+header {
+    background-color: #2c5e3b;
+    color: white;
+    padding: 1rem 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.logo h1 {
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+nav a {
+    color: #e0eee0;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+nav a:hover, nav a.active {
+    color: #fff;
+    border-bottom: 2px solid #fff;
+    padding-bottom: 3px;
+}
+
+/* ==========================================
+   3. 主要內容區塊基礎排版 (Main Content Layout)
+   ========================================== */
+main {
+    max-width: 1000px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    min-height: 60vh;
+}
+
+h2 {
+    color: #2c5e3b;
+    border-bottom: 2px solid #8fbc8f;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+p {
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.btn {
+    display: inline-block;
+    background: #2c5e3b;
+    color: white;
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    border-radius: 4px;
+    margin-top: 1rem;
+    transition: background 0.3s;
+}
+
+.btn:hover {
+    background: #1e3f28;
+}
+
+/* ==========================================
+   4. 通用表格與虛擬碼樣式 (Tables & Code Blocks)
+   ========================================== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    background: #fff;
+}
+
+th, td {
+    border: 1px solid #dcdcdc;
+    padding: 0.8rem 1rem;
+    text-align: left;
+    vertical-align: top;
+}
+
+th {
+    background-color: #2c5e3b;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+pre {
+    background-color: #1e1e1e;
+    color: #d4d4d4;
+    padding: 1.5rem;
+    border-radius: 6px;
+    overflow-x: auto;
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 1.5rem 0;
+}
+
+code {
+    font-family: 'Consolas', 'Courier New', monospace;
+}
+
+/* ==========================================
+   5. 生態與任務卡片佈局 (Card Grid Layout)
+   ========================================== */
+.card-grid, .species-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin: 1.5rem 0;
+}
+
+.card, .species-card {
+    border: 1px solid #e2e8f0;
+    padding: 1.5rem;
+    border-radius: 6px;
+    background: #fff;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+    border-top: 3px solid #8fbc8f;
+}
+
+.species-name {
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: #2c5e3b;
+    margin-bottom: 0.3rem;
+}
+
+.scientific-name {
+    font-style: italic;
+    color: #666;
+    font-size: 0.9rem;
+    margin-bottom: 0.6rem;
+}
+
+.species-desc {
+    font-size: 0.95rem;
+    color: #4a5568;
+    line-height: 1.5;
+}
+
+/* 核心物種特別標記（金色） */
+.highlight-species {
+    border-top: 3px solid #d4af37;
+    background: #fffdf6;
+}
+
+/* ==========================================
+   6. 歷史時間軸樣式 (Timeline)
+   ========================================== */
+.timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 1rem;
+}
+
+.timeline-item {
+    position: relative;
+    padding-left: 2.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: 0.5rem;
+    top: 0;
+    bottom: -2.5rem;
+    width: 2px;
+    background-color: #8fbc8f;
+}
+
+.timeline-item:last-child::before {
+    bottom: 0;
+}
+
+.timeline-badge {
+    position: absolute;
+    left: 0;
+    top: 0.2rem;
+    width: 1.2rem;
+    height: 1.2rem;
+    border-radius: 50%;
+    background-color: #2c5e3b;
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 2px #2c5e3b;
+}
+
+.timeline-date {
+    font-size: 0.95rem;
+    font-weight: bold;
+    color: #555;
+    background: #e8f0e8;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    display: inline-block;
+    margin-bottom: 0.5rem;
+}
+
+.timeline-title {
+    color: #2c5e3b;
+    font-size: 1.3rem;
+    margin-bottom: 0.75rem;
+}
+
+.history-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 1.2rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+
+.history-point {
+    margin-bottom: 1rem;
+}
+
+.history-point:last-child {
+    margin-bottom: 0;
+}
+
+.point-tag {
+    font-weight: bold;
+    color: #3e7d51;
+    display: inline-block;
+    margin-right: 0.5rem;
+}
+
+/* ==========================================
+   7. 變遷現狀與警示框樣式 (Change & Challenges)
+   ========================================== */
+.change-section {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    border-bottom: 2px solid #2c5e3b;
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.2rem;
+}
+
+.section-number {
+    background: #2c5e3b;
+    color: #fff;
+    font-weight: bold;
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    margin-right: 0.75rem;
+}
+
+.sub-point {
+    margin-bottom: 1.2rem;
+}
+
+.point-title {
+    font-weight: bold;
+    color: #3e7d51;
+    font-size: 1.1rem;
+    margin-bottom: 0.4rem;
+}
+
+.point-content {
+    color: #4a5568;
+    margin-left: 0.5rem;
+}
+
+/* 當代挑戰警示框 */
+.challenge-box {
+    background: #fffaf0;
+    border-left: 4px solid #dd6b20;
+    padding: 1.2rem;
+    border-radius: 0 6px 6px 0;
+    margin-top: 1rem;
+}
+
+.challenge-title {
+    color: #dd6b20;
+    font-weight: bold;
+    margin-bottom: 0.4rem;
+}
+
+/* ==========================================
+   8. 頁尾 (Footer)
+   ========================================== */
+footer {
+    background-color: #1e3f28;
+    color: #a3c2a3;
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.9rem;
+    margin-top: 3rem;
+}

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>地景與水利 - 白鷺鷥埤塘</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 針對此頁面特別優化的表格與程式碼區塊樣式 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: #fff;
+        }
+        th, td {
+            border: 1px solid #dcdcdc;
+            padding: 0.75rem 1rem;
+            text-align: left;
+        }
+        th {
+            background-color: #2c5e3b;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        pre {
+            background-color: #1e1e1e;
+            color: #d4d4d4;
+            padding: 1.5rem;
+            border-radius: 6px;
+            overflow-x: auto;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin: 1.5rem 0;
+        }
+        code {
+            font-family: 'Consolas', 'Courier New', monospace;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo"><h1>白鷺鷥埤塘生態網</h1></div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">首頁</a></li>
+                    <li><a href="about.html">關於</a></li>
+                    <li><a href="map.html">埤塘地圖</a></li>
+                    <li><a href="landscape.html" class="active">地景與水利</a></li>
+                    <li><a href="ecology.html">生態調查</a></li>
+                    <li><a href="history.html">歷史與文化</a></li>
+                    <li><a href="change.html">變遷與現狀</a></li>
+                    <li><a href="mission.html">互動任務</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <h2>地景與水利運作機制</h2>
+        
+        <section style="margin-bottom: 2.5rem;">
+            <h3>一、 給水系統與編號考證</h3>
+            <p>白鷺鷥埤塘隸屬於<strong>桃園大圳系統</strong>，其官方正式編號為<strong>「第二支線第14號池」（簡稱 2-14 號埤塘）</strong>。</p>
+            <p>在地理資訊系統（GIS）與都市水利網絡中，該埤塘不單單是一個獨立的蓄水窪地，則是桃園台地綿密人工水網中的關鍵<strong>「生態與水利節點」</strong>。它承上啟下地連接了石門水庫放流之大漢溪活水，並實質支援著下游灌區的農業生產與都市防洪調度。</p>
+        </section>
+
+        <section style="margin-bottom: 2.5rem;">
+            <h3>二、 關鍵水利構造調查</h3>
+            <p>經實地田野調查與水利基礎設施盤點，2-14 號埤塘之所以能精準調控水位、維持生態平衡，核心在於以下三組關鍵構造的空間協調：</p>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 20%;">構造名稱</th>
+                        <th style="width: 40%;">空間方位與物理機制</th>
+                        <th style="width: 40%;">水利與生態功能描述</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>進水口</strong></td>
+                        <td>承接桃園大圳第二支線之幹線引入水源，設有手動式螺桿微調水門。</td>
+                        <td>控制日常補水量，維持湖面基本生態水位，防止枯水期乾涸。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>出水口（閘門）</strong></td>
+                        <td>位於埤塘西南側地勢低窪處，配置齒輪式制水閘門。</td>
+                        <td>負責定量宣洩灌溉用水至下游農田，與周邊水稻田的耕作節奏高度同調。</td>
+                    </tr>
+                    <tr>
+                        <td><strong>溢洪道（溢流牆）</strong></td>
+                        <td>採取重力溢流設計，未設有活動閘門，純依賴幾何高程控制。</td>
+                        <td>當颱風或暴雨導致水位超越安全警戒線（溢流牆高程）時，自動排除超量洪水，保護埤塘堤岸防禦潰堤。</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section style="margin-bottom: 2.5rem;">
+            <h3>三、 分水邏輯與運算思維拆解</h3>
+            <p>本研究小組將 2-14 號埤塘的供水運作機制轉譯為計算機邏輯。該埤塘的供水與防洪調度，在實務上採用了<strong>「水位高度觸發（環境感測）」</strong>結合<strong>「定時開啟（時間驅動）」</strong>的混合式控制演算法。以下利用虛擬碼（Pseudo-code）進行演算法的規格化呈現：</p>
+            
+            <pre><code>// 桃園大圳 2-14號埤塘 水位與閘門調控演算法
+// 變數宣告：Current_Season (季節), Current_Time (時間), Water_Level (目前水位), Emergency_Level (溢流水位)
+
+INIT SYSTEM_MONITORING() {
+    LOOP EVERY_MINUTE {
+
+        // 邏輯一：乾旱灌溉期的定時定量供水
+        IF (Current_Season == "乾旱灌溉期" AND Current_Time == "05:00") {
+            OPEN_VALVE(出水口閘門, LEVEL_2);
+            WAIT(2_HOURS);
+            CLOSE_VALVE(出水口閘門);
+        }
+
+        // 邏輯二：暴雨期或颱風期間的自動重力防洪
+        IF (Current_Season == "暴雨期" AND Water_Level > Emergency_Level) {
+            TRIGGER_GRAVITY_OVERFLOW();      // 啟動重力溢洪 (物理級自動分流防洪)
+            NOTIFY_WATER_CONTROL_CENTER();   // 發送警報至大圳管理水利組
+        }
+    }
+}</code></pre>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 白鷺鷥埤塘生態數位保存計畫. All rights reserved.</p>
+    </footer>
+</body>
+</html>

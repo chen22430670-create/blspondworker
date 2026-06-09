@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>埤塘地圖 - 白鷺鷥埤塘</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 針對地圖頁面特別設計的網格與圖文排版樣式 */
+        .map-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .map-container {
+                grid-template-columns: 1.2fr 1fr;
+            }
+        }
+
+        /* 地圖圖片外框與特殊效果 */
+        .map-visual {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .map-visual img {
+            width: 100%;
+            height: auto;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+        }
+
+        .map-caption {
+            font-size: 0.85rem;
+            color: #718096;
+            margin-top: 0.75rem;
+            text-align: center;
+            line-height: 1.4;
+        }
+
+        /* 地圖空間解析資訊卡片 */
+        .map-info-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .map-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.01);
+            border-left: 4px solid #2c5e3b;
+        }
+
+        .map-card.conflict {
+            border-left-color: #dd6b20;
+            background: #fffaf0;
+        }
+
+        .card-header {
+            font-size: 1.15rem;
+            font-weight: bold;
+            color: #2c5e3b;
+            margin-bottom: 0.6rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .map-card.conflict .card-header {
+            color: #dd6b20;
+        }
+
+        .map-ul {
+            list-style-type: none;
+            padding-left: 0.2rem;
+        }
+
+        .map-ul li {
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+            color: #4a5568;
+            line-height: 1.5;
+        }
+
+        .map-ul li:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight-lbl {
+            font-weight: bold;
+            color: #3e7d51;
+        }
+
+        .map-card.conflict .highlight-lbl {
+            color: #dd6b20;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo"><h1>白鷺鷥埤塘生態網</h1></div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">首頁</a></li>
+                    <li><a href="about.html">關於</a></li>
+                    <li><a href="map.html" class="active">埤塘地圖</a></li>
+                    <li><a href="landscape.html">地景與水利</a></li>
+                    <li><a href="ecology.html">生態調查</a></li>
+                    <li><a href="history.html">歷史與文化</a></li>
+                    <li><a href="change.html">變遷與現狀</a></li>
+                    <li><a href="mission.html">互動任務</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <h2>2-14號埤塘空間地圖與現況解析</h2>
+        <p>從地理資訊與空間分佈來看，白鷺鷥埤塘（2-14號池）正處於現代巨大交通網絡與自然生態交會的「夾縫邊緣」。透過地圖資訊的解構，我們能更清晰地看見它特殊的生存現狀。</p>
+
+        <div class="map-container">
+            
+            <div class="map-visual">
+                <img src="S_108814339.jpg" alt="桃園白鷺鷥埤塘(2-14號池)周邊交通與空間分佈地圖">
+                <div class="map-caption">
+                    <strong>【2-14號池周邊交通與空間分佈地圖】</strong><br>
+                    核心的「白鷺鷥公園」北側被複雜的國道2號大竹交流道匝道高架橋死死包圍，西側緊鄰主要幹道永安路，形成典型的都市水泥夾縫。
+                </div>
+            </div>
+
+            <div class="map-info-section">
+                
+                <div class="map-card">
+                    <div class="card-header">📍 1. 地圖座標與邊界（水泥夾縫）</div>
+                    <ul class="map-ul">
+                        <li><span class="highlight-lbl">● 北側／東側：</span>被<strong>國道2號（機場支線）高架橋</strong>與交流道匝道重重死死包圍，是地圖上最強烈的噪音與光害來源。</li>
+                        <li><span class="highlight-lbl">● 西側／南側：</span>緊鄰桃園區主要交通幹道<strong>永安路</strong>與成片的鐵皮工廠。</li>
+                        <li><span class="highlight-lbl">● 本體空間：</span>剛好夾在高速公路與大馬路正中間，在地圖上呈現面積約 <strong>3.5公頃</strong> 的長條形藍綠色孤島，目前建有 700 公尺環湖步道。</li>
+                    </ul>
+                </div>
+
+                <div class="map-card">
+                    <div class="card-header">🌿 2. 地圖上的「藍綠廊道」角色</div>
+                    <ul class="map-ul">
+                        <li><span class="highlight-lbl">● 生態跳島：</span>如果將地圖範圍放寬，會發現它與鄰近的 <strong>2-13號</strong>、<strong>2-15號埤塘</strong> 以及北側的「上竹池塘公園」在都市中連成一線，形成重要的鳥類棲地跳島網絡。</li>
+                        <li><span class="highlight-lbl">● 水鳥轉運站：</span>野生白鷺鷥將此池地景視為「休息大本營」，白天透過空中路線飛往周邊殘存的稻田、水田或南崁溪覓食，是現代都市地圖中唯一的野生動物避難所。</li>
+                    </ul>
+                </div>
+
+                <div class="map-card conflict">
+                    <div class="card-header">⚠️ 3. 當代衝突標記</div>
+                    <ul class="map-ul">
+                        <li><span class="highlight-lbl">● 綠能與生態爭地：</span>從地圖的空照與周邊現況（如南側的八角店生態埤塘周邊）可見，鄰近部分埤塘因鋪設了黑色方塊的「水面型太陽光電板」，正與野生水鳥的覓食視野在地理空間上展開激烈的爭奪。</li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 白鷺鷥埤塘生態數位保存計畫. All rights reserved.</p>
+    </footer>
+</body>
+</html>

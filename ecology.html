@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>生態調查 - 白鷺鷥埤塘</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 針對生態調查頁面的進階專屬樣式 */
+        .section-title {
+            background: #2c5e3b;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .sub-title {
+            color: #3e7d51;
+            border-left: 4px solid #2c5e3b;
+            padding-left: 0.5rem;
+            margin: 1.5rem 0 0.75rem 0;
+        }
+
+        /* 表格樣式優化 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0 2rem 0;
+            background: #fff;
+        }
+        th, td {
+            border: 1px solid #dcdcdc;
+            padding: 0.8rem 1rem;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: #3e7d51;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #fcfdfe;
+        }
+
+        /* 生物物種卡片網格 */
+        .species-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        .species-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 1.2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            border-top: 3px solid #8fbc8f;
+        }
+        .species-name {
+            font-size: 1.15rem;
+            font-weight: bold;
+            color: #2c5e3b;
+            margin-bottom: 0.3rem;
+        }
+        .scientific-name {
+            font-style: italic;
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 0.6rem;
+        }
+        .species-desc {
+            font-size: 0.95rem;
+            color: #4a5568;
+            line-height: 1.5;
+        }
+        .highlight-species {
+            border-top: 3px solid #d4af37; /* 針對核心鳥類用金色標記 */
+            background: #fffdf6;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo"><h1>白鷺鷥埤塘生態網</h1></div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">首頁</a></li>
+                    <li><a href="about.html">關於</a></li>
+                    <li><a href="map.html">埤塘地圖</a></li>
+                    <li><a href="landscape.html">地景與水利</a></li>
+                    <li><a href="ecology.html" class="active">生態調查</a></li>
+                    <li><a href="history.html">歷史與文化</a></li>
+                    <li><a href="change.html">變遷與現狀</a></li>
+                    <li><a href="mission.html">互動任務</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <h2>埤塘生態系統調查報告</h2>
+        <p>觀測與研究顯示，埤塘生態系內部的微棲地分化極為細緻。不同鳥類、植物與水生昆蟲各司其職，形成複雜且穩定的能量網絡。</p>
+
+        <h3 class="section-title">一、 埤塘生態系的生物鏈架構（能量流動模型）</h3>
+        <p>在進行生態研究時，埤塘通常會被拆解為以下幾層能量金字塔：</p>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 20%;">生態角色</th>
+                    <th style="width: 40%;">代表生物</th>
+                    <th style="width: 40%;">在研究中的功能／指標意義</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>生產者</strong></td>
+                    <td>浮遊植物、水生植物（如大萍、布袋蓮、台灣萍蓬草）</td>
+                    <td>固碳、提供溶氧、基礎初級生產力。</td>
+                </tr>
+                <tr>
+                    <td><strong>初級消費者</strong></td>
+                    <td>螺類、水生昆蟲幼蟲（如蜻蛉目稚蟲）、浮游動物</td>
+                    <td>消化藻類與有機碎屑，是生態系底層的能量轉換者。</td>
+                </tr>
+                <tr>
+                    <td><strong>次級消費者</strong></td>
+                    <td>台灣石鮒、大肚魚、溪蝦、蛙類</td>
+                    <td>原生魚貝類，其群聚健康度直接決定了上層水鳥的存續。</td>
+                </tr>
+                <tr>
+                    <td><strong>頂級掠食者</strong></td>
+                    <td>小白鷺、大白鷺、夜鷺、翠鳥、蛇類</td>
+                    <td>環境生物指標（Bioindicator）。其體內重金屬殘留常被用來監測該水域的毒物累積。</td>
+                </tr>
+                <tr>
+                    <td><strong>分解者</strong></td>
+                    <td>水底底泥中的細菌、真菌</td>
+                    <td>分解落葉、鳥糞與生物屍體，進行氮、磷的營養循環。</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3 class="section-title">二、 植物相（Flora）：多層次的水生森林</h3>
+        
+        <h4 class="sub-title">1. 挺水植物 (Emergent Plants)</h4>
+        <p>生長在岸邊淺水區，根莖在水底泥中，莖葉挺出水面。這是白鷺鷥最常潛伏伏擊魚類的頁方。</p>
+        <div class="species-grid">
+            <div class="species-card">
+                <div class="species-name">台灣萍蓬草</div>
+                <div class="scientific-name">Nuphar shimadae</div>
+                <div class="species-desc">台灣特有種、瀕危植物。桃園埤塘是牠們最重要的野外原棲地。黃色花朵整年綻放，其浮水葉下方是豆娘產卵、小魚躲避掠食者的重要庇護所。</div>
+            </div>
+            <div class="species-card">
+                <div class="species-name">野慈姑</div>
+                <div class="scientific-name">Sagittaria trifolia</div>
+                <div class="species-desc">葉片呈箭形，能適應有機質豐富的底泥。</div>
+            </div>
+            <div class="species-card">
+                <div class="species-name">香蒲 (水蠟燭)</div>
+                <div class="scientific-name">Typha orientalis</div>
+                <div class="species-desc">形成密集的「香蒲叢」，是紅冠水雞、栗小鷺築巢的最愛，也是過濾水質（吸收氮、磷）的功臣。</div>
+            </div>
+            <div class="species-card">
+                <div class="species-name">大安水蓑衣</div>
+                <div class="scientific-name">Hygrophila pogonocalyx</div>
+                <div class="species-desc">台灣特有種，紫色的花朵能吸引大量蜜蜂與蝴蝶。</div>
+            </div>
+        </div>
+
+        <h4 class="sub-title">2. 浮葉與漂浮植物 (Floating-leaved & Floating Plants)</h4>
+        <div class="species-grid">
+            <div class="species-card">
+                <div class="species-name">大萍 (水芙蓉) 與 布袋蓮</div>
+                <div class="scientific-name">Pistia stratiotes / Eichhornia crassipes</div>
+                <div class="species-desc">皆為強勢的外來種。雖然其發達的羽狀根系統能吸收重金屬、提供魚類產卵附著，但若過度蔓延會遮蔽陽光，導致水底缺氧，是埤塘水質監測的重要指標。</div>
+            </div>
+            <div class="species-card">
+                <div class="species-name">槐葉蘋</div>
+                <div class="scientific-name">Salvinia natans</div>
+                <div class="species-desc">原生種水生蕨類，對環境變化敏感，可用於評估環境污染度。</div>
+            </div>
+        </div>
+
+        <h4 class="sub-title">3. 沉水植物 (Submerged Plants)</h4>
+        <p>整個植物體都在水面下，是埤塘的「水下森林」。</p>
+        <div class="species-grid">
+            <div class="species-card">
+                <div class="species-name">金魚藻</div>
+                <div class="scientific-name">Ceratophyllum demersum</div>
+                <div class="species-desc">葉片細裂如松針，能大量製造溶氧，並為水生昆蟲（如水蠆）提供攀爬、匿蹤的空間。</div>
+            </div>
+            <div class="species-card">
+                <div class="species-name">苦草</div>
+                <div class="scientific-name">Vallisneria natans</div>
+                <div class="species-desc">長帶狀的葉片能有效穩定水底泥沙，淨化水質。</div>
+            </div>
+        </div>
+
+        <h3 class="section-title">三、 昆蟲相 (Insects)：能量轉換的隱形樞紐</h3>
+        <p>昆蟲在埤塘中扮演著將植物能量傳遞給魚類、兩棲類與鳥類的關鍵橋樑。</p>
+        
+        <h4 class="sub-title">1. 水生昆蟲 (Aquatic Insects)</h4>
+        <p>生態研究中，水生昆蟲的群聚結構常被用來計算「水質生物指標 (BI)」。</p>
+        <div class="species-grid">
+            <div class="species-card">
+                <div class="species-name">紅娘華</div>
+                <div class="scientific-name">Laccotrephes grossus</div>
+                <div class="species-desc">具有呼吸管的半翅目掠食性昆蟲，棲息於泥質淺灘，捕食小魚與蝌蚪。牠們的存在代表水流平緩、底質穩定。</div>
+            </div>
+            <div class="species-card">
+                <div class="species-name">水黽</div>
+                <div class="scientific-name">Aquarius elongatus</div>
+                <div class="species-desc">利用水面張力在湖面滑行，專門捕食落水的陸生昆蟲，是水面微型生態的清除者。</div>
+            </div>
+            <div class="species-card">
+                <div class="species-name">負子蝽</div>
+                <div class="scientific-name">Sphaerodema rusticum</div>
+                <div class="species-desc">雄蟲會將卵背在背上直至孵化，在未受嚴重農藥污染的埤塘較容易觀察到。</div>
+            </div>
+        </div>
+
+        <h4 class="sub-title">2. 蜻蛉目 (Odonata) —— 蜻蜓與豆娘</h4>
+        <p>蜻蛉目的幼蟲（水蠆）在水下是兇猛的掠食者，成蟲則在空中捕食蚊蠅，是雙棲生態指標。</p>
+        <div class="species-grid">
+            <div class="species-card">
+                <div class="species-name">猩紅蜻蜓</div>
+                <div class="scientific-name">Crocothemis servilia</div>
+                <div class="species-desc">埤塘極常見的強勢種，雄蟲全身火紅，常停棲於岸邊挺水植物尖端領域展演。</div>
+            </div>
+            <div class="species-card">
+                <div class="species-name">粗鉤春蜓</div>
+                <div class="scientific-name">Ictinogomphus rapax</div>
+                <div class="species-desc">體型較大，幼蟲喜歡潛伏在埤塘底部的泥沙中。</div>
+            </div>
+            <div class="species-card">
+                <div class="species-name">青紋細蟌</div>
+                <div class="scientific-name">Ischnura senegalensis</div>
+                <div class="species-desc">常見的小型豆娘，飛行能力較弱，高度依賴岸邊的草叢躲避強風與鳥類。</div>
+            </div>
+        </div>
+
+        <h3 class="section-title">四、 動物相 (Animals)：高階消費者與頂級掠食者</h3>
+        <p>除了主角白鷺鷥，埤塘還供養了豐富的脊椎動物群聚。</p>
+
+        <h4 class="sub-title">1. 鷺科鳥類 (Ardeidae) 與其他水鳥</h4>
+        <div class="species-grid">
+            <div class="species-card highlight-species">
+                <div class="species-name">小白鷺 🌟</div>
+                <div class="scientific-name">Egretta garzetta</div>
+                <div class="species-desc">常駐留鳥。黑嘴、黃趾。常在淺水區用腳攪動泥沙（攪食行為），驚嚇隱藏的蝦蟹再加以捕食。</div>
+            </div>
+            <div class="species-card highlight-species">
+                <div class="species-name">大白鷺 🌟</div>
+                <div class="scientific-name">Ardea alba</div>
+                <div class="species-desc">冬候鳥（部分為留鳥）。體型最大，黃嘴（繁殖期轉黑）、黑趾。偏好在較深的水域或空曠的田埂上
